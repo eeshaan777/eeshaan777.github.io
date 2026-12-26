@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Eeshaan — Backend, cloud &amp; AI infrastructure</title>
+  <meta name="description" content="Eeshaan studies computer science at MIT-WPU. Explore his work on a forecasting API, a C++ debugger, and a self-hosted deployment platform in progress.">
+  <meta property="og:title" content="Eeshaan — Backend, cloud &amp; AI infrastructure">
+  <meta property="og:description" content="Cloud computing student at MIT-WPU interested in backend engineering, distributed systems, and AI infrastructure.">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="terrain.webp" as="image">
+  <script>
+    try {
+      if(localStorage.getItem('ee-color')==='dark') document.documentElement.dataset.color='dark';
+      if(localStorage.getItem('ee-fx')==='off') document.documentElement.dataset.fx='off';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="design.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.24.79-.55v-2.17c-3.23.71-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.39.96.1-.76.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.12-3.07 0 0 .97-.31 3.19 1.19a11.3 11.3 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.44-5.3 5.72.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="em" viewBox="0 0 54 46"><path stroke="none" fill="currentColor" d="M13 3H53L50 13H10ZM8.5 18H41L38 28H5.5ZM4 33H44L41 43H1Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.4" y="4.8" width="19.2" height="14.4" rx="2.2"/><path d="m3 6.5 9 6.6 9-6.6"/></symbol>
+  <symbol id="tiles" viewBox="0 0 20 20" stroke="none" fill="currentColor"><rect x="1.5" y="1.5" width="7" height="7" rx="1"/><rect x="11.5" y="1.5" width="7" height="7" rx="1"/><rect x="1.5" y="11.5" width="7" height="7" rx="1"/><rect x="11.5" y="11.5" width="7" height="7" rx="1"/></symbol>
+  <symbol id="lines" viewBox="0 0 20 20"><path d="M6 4h12M6 10h12M6 16h12M1.5 4h.6m-.6 6h.6m-.6 6h.6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+  <symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+  <symbol id="night" viewBox="0 0 24 24"><path d="M20.9 14.6A9.45 9.45 0 0 1 9.4 3.1a9.2 9.2 0 1 0 11.5 11.5Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4.9c0-1.5 1.5-2.2 2.6-1.55l12 7.1a1.8 1.8 0 0 1 0 3.1l-12 7.1C7.5 21.3 6 20.6 6 19.1Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></symbol>
+  <symbol id="step" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M5 4.8V19q0 1.6 1.2.8l10-7q1.2-.8 0-1.6L6.2 4Q5 3.2 5 4.8ZM17 4h2.5v16H17Z"/></symbol>
+</svg>
+
+<a class="skip" href="#work">Skip to projects</a>
+<div class="layout">
+  <header class="profile">
+    <a href="#top" class="monogram" aria-label="Eeshaan, back to top"><svg><use href="#em"/></svg></a>
+    <div class="intro">
+      <h1>Eeshaan</h1>
+      <p>I’m a Computer Science and Engineering student at MIT-WPU, specializing in cloud computing.</p>
+      <p>I’m interested in backend engineering, distributed systems, and AI infrastructure.</p>
+      <div class="actions">
+        <a class="primary" href="#contact"><svg><use href="#mail"/></svg>Get in touch</a>
+        <a class="github" href="https://github.com/eeshaan777" target="_blank" rel="noopener noreferrer"><svg><use href="#gh"/></svg>GitHub</a>
+      </div>
+    </div>
+    <nav aria-label="Main">
+      <a href="#work" aria-current="location">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="settings">
+      <button id="scheme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg><use href="#night"/></svg></button>
+      <button id="effects" aria-pressed="true" aria-label="Motion"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Motion on</span></button>
+      <button id="jump" data-open="palette" aria-label="Quick navigation" aria-keyshortcuts="Control+k Meta+k" title="Quick navigation"><kbd>Ctrl K</kbd></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-header">
+        <h2 id="work-title">Selected work</h2>
+        <div class="switch" role="group" aria-label="Project layout">
+          <button aria-pressed="true" data-view="gallery"><svg><use href="#tiles"/></svg>Gallery</button>
+          <button aria-pressed="false" data-view="index"><svg><use href="#lines"/></svg>Index</button>
+        </div>
+      </div>
+      <div class="projects" data-layout="gallery">
+        <article class="project" id="minesight">
+          <button class="poster mine" data-open="pipeline" aria-label="Explore the MineSight AI case study">
+            <img src="terrain.webp" alt="" width="2000" height="1000" fetchpriority="high">
+            <span class="wordmark">
+              <svg viewBox="0 0 86 64"><path d="M1 59 33 4l9 15L19 59Zm24 0L56 6l29 53H67L56 38 44 59Z"/></svg>MineSight AI
+            </span>
+          </button>
+          <div class="caption">
+            <div class="summary">
+              <h3>MineSight AI</h3>
+              <p>I led backend and ML development for our Smart India Hackathon team. We mapped manganese deposits and built an API to forecast production.</p>
+              <p class="stack">Python <b>·</b> scikit-learn <b>·</b> FastAPI <b>·</b> Plotly</p>
+            </div>
+            <button class="detail" data-open="pipeline"><svg><use href="#plus"/></svg>Case study</button>
+          </div>
+        </article>
+        <article class="project" id="rewind">
+          <button class="poster tape" data-open="trace" aria-label="Open the Rewind sample debugger">
+            <img src="wave.webp" alt="" width="2000" height="1000">
+            <span class="wordmark">
+              <svg viewBox="0 0 101 60"><path d="M1 27.5 43.5 1c2.6-1.5 5.5.1 5.5 3v52c0 2.9-2.9 4.5-5.5 3L1 32.5a3 3 0 0 1 0-5Zm52 0L95.5 1c2.6-1.5 5.5.1 5.5 3v52c0 2.9-2.9 4.5-5.5 3L53 32.5a3 3 0 0 1 0-5Z"/></svg>Rewind
+            </span>
+          </button>
+          <div class="caption">
+            <div class="summary">
+              <h3>Rewind</h3>
+              <p>A C++ debugger that lets you step backward through a recorded run and see when a variable changed.</p>
+              <p class="stack">C++ <b>·</b> GDB <b>·</b> Python <b>·</b> FastAPI</p>
+            </div>
+            <button class="detail" data-open="trace"><svg><use href="#play"/></svg>Try demo</button>
+          </div>
+        </article>
+        <article class="project" id="stratum">
+          <button class="poster layers" data-open="platform" aria-label="Read the Stratum build plan">
+            <img src="strata.webp" alt="" loading="lazy" width="2000" height="1000">
+            <span class="wordmark">
+              <svg viewBox="0 0 76 70"><path d="m38 2 37 16-37 16L1 18Zm-37 33 13-6 24 11 24-11 13 6-37 16Zm0 17 13-6 24 11 24-11 13 6-37 16Z"/></svg>Stratum
+            </span>
+          </button>
+          <div class="caption">
+            <div class="summary">
+              <h3>Stratum <span>In progress</span></h3>
+              <p>I’m building a small, self-hosted platform to learn how to deploy apps and recover from crashes.</p>
+              <p class="stack">Python <b>·</b> FastAPI</p>
+            </div>
+            <button class="detail" data-open="platform"><svg><use href="#plus"/></svg>Build plan</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="info" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <p class="lead">How do you keep a service running when something fails?</p>
+      <p>I’m exploring that question with Stratum, my personal project. I’m starting with a Python API that registers applications. Eventually, I want to stop a running container and watch the platform bring it back online.</p>
+      <p>On MineSight AI, I connected a forecasting model to a FastAPI endpoint. I want to take that work further by learning how to deploy models, monitor response times, and roll back a bad release.</p>
+      <dl>
+        <div><dt>Education</dt><dd>B.Tech in Computer Science &amp; Engineering<br>Cloud Computing · MIT-WPU · 2025–2029</dd></div>
+        <div><dt>Languages &amp; tools</dt><dd>C++23, Python, Git, Linux, Neovim</dd></div>
+        <div><dt>Beyond projects</dt><dd>I use C++23 for algorithms and competitive programming. I also customize my Linux desktop with Quickshell and Python.</dd></div>
+      </dl>
+    </section>
+    <section class="info" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="lead">I’m looking for a summer 2028 software engineering internship.</p>
+      <p>I’d love to work on backend services, cloud platforms, or the infrastructure that runs machine learning models.</p>
+      <div class="email">
+        <a href="mailto:eeshaan1910@gmail.com" id="address">eeshaan1910@gmail.com</a>
+        <button id="copybtn" aria-label="Copy email address" title="Copy email"><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+      </div>
+    </section>
+    <footer><a href="#top">Back to top</a><a href="https://github.com/eeshaan777" target="_blank" rel="noopener noreferrer"><svg><use href="#gh"/></svg>eeshaan777</a></footer>
+  </main>
+</div>
+
+<dialog id="trace" aria-labelledby="trace-title">
+  <div class="bar">
+    <p class="eyebrow">Interactive example</p>
+    <button class="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+  </div>
+  <h2 id="trace-title">Rewind</h2>
+  <p>Step through a binary search for <strong>13</strong>. Move backward to see why the first four numbers drop out of the search.</p>
+  <div class="player">
+    <div class="file">binary_search.cpp<span id="counter"></span></div>
+    <div id="cells" aria-label="Values in the sorted array"></div>
+    <div id="registers"></div>
+    <pre><code><span>while (lo &lt;= hi) {</span>
+<span>  int mid = lo + (hi - lo) / 2;</span>
+<span>  if (a[mid] == target) return mid;</span>
+<span>  if (a[mid] &lt; target) lo = mid + 1;</span>
+<span>  else hi = mid - 1;</span>
+<span>}</span></code></pre>
+    <p id="event" aria-live="polite"></p>
+    <div class="transport">
+      <button id="prev" aria-label="Previous step" title="Previous step"><svg><use href="#step"/></svg></button>
+      <button id="run" aria-label="Play" title="Play"><svg><use href="#play"/></svg></button>
+      <button id="next" aria-label="Next step" title="Next step"><svg><use href="#step"/></svg></button>
+      <input id="seek" aria-label="Trace position" type="range" min="0" value="0" max="4" step="1">
+    </div>
+  </div>
+  <h3>Under the hood</h3>
+  <p>I built Rewind with AI assistance. The local backend compiles C++ with GCC and uses GDB to capture the state of a program at each stop. FastAPI returns the snapshots as JSON.</p>
+  <p>The test run recorded 15 snapshots and found the target at index 5. This browser example shows the key steps with a fixed array. It runs entirely in the page.</p>
+</dialog>
+<dialog id="pipeline" aria-labelledby="pipeline-title">
+  <div class="bar">
+    <p class="eyebrow">Smart India Hackathon 2026 · Round 2</p>
+    <button class="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+  </div>
+  <h2 id="pipeline-title">MineSight AI</h2>
+  <p>For MOIL’s manganese challenge, our team explored where deposits occur and how historical records could help forecast production. I led backend development and machine learning.</p>
+  <h3>From records to a forecast</h3>
+  <div class="stages" role="group" aria-label="Pipeline stage">
+    <button aria-pressed="true">Data</button><button aria-pressed="false">Model</button><button aria-pressed="false">API</button><button aria-pressed="false">Map</button>
+  </div>
+  <div class="explain" aria-live="polite"><h4 id="step-title"></h4><p id="step-body"></p></div>
+  <h3>What the data can tell us</h3>
+  <p>Historical records give planners a basis for comparing regions. Gaps in those records limit the forecast, and confirming a new deposit would require fieldwork.</p>
+</dialog>
+<dialog id="platform" aria-labelledby="platform-title">
+  <div class="bar">
+    <p class="eyebrow">Personal project · Early development</p>
+    <button class="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+  </div>
+  <h2 id="platform-title">Stratum</h2>
+  <p>What has to happen between registering an application and keeping it online? I’m building a small deployment platform from scratch to work that out.</p>
+  <h3>Current focus</h3>
+  <p>I’m starting with a Python and FastAPI service that registers apps and looks them up by ID. Keeping the first registry in memory lets me focus on HTTP, validation, and error handling.</p>
+  <h3>Next experiments</h3>
+  <ul class="plan">
+    <li><strong>Persistence</strong><p>Move the registry into PostgreSQL. Restart the API and check that every app still has the same ID.</p></li>
+    <li><strong>Deployment</strong><p>Give a background worker the job of starting a Docker container. Track the result separately from the API request.</p></li>
+    <li><strong>Recovery</strong><p>Stop a container deliberately. Compare its actual state with the intended state and decide when it should restart.</p></li>
+  </ul>
+</dialog>
+<dialog id="palette" aria-labelledby="quick-title">
+  <button class="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+  <h2 id="quick-title">Jump to</h2>
+  <div class="links">
+    <a href="#work">Selected work</a><button data-open="pipeline">MineSight AI case study</button><button data-open="trace">Rewind demo</button><button data-open="platform">Stratum build plan</button><a href="#about">About me</a><a href="#contact">Contact</a>
+  </div>
+</dialog>
+<div class="tracking" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>
+</body>
+</html>
