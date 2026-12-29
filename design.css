@@ -320,3 +320,52 @@ dialog:has(.bar){padding-top:0}
 @media (prefers-reduced-motion:reduce){
   :root[data-fx=off] .monogram:hover svg,:root[data-fx=off] .primary:hover,:root[data-fx=off] .github:hover svg{transform:none}
 }
+
+/* One-time opening sequence */
+#curtain{display:none}
+.opening #curtain{display:block;position:fixed;inset:0;z-index:99;color:#fff;isolation:isolate}
+.opening .monogram,.opening .tracking{visibility:hidden}
+.blade{position:absolute;inset:0 0 49.9%;background:#070707;animation:part .54s 1.26s var(--ease) forwards}
+.lower{inset:49.9% 0 0;--exit:101%}
+@keyframes part{to{transform:translateY(var(--exit,-101%))}}
+.beam{position:absolute;width:100%;height:1px;top:50%;background:#fff;animation:draw .58s both}
+@keyframes draw{0%{transform:scaleX(0)}65%{transform:scaleX(1);opacity:.85}100%{opacity:0}}
+.entry-logo{position:absolute;left:50%;top:50%;width:clamp(65px,7.6vw,112px);height:auto;fill:white;stroke:none;translate:-50% -50%;overflow:visible;animation:logoInk .14s 1.26s forwards}
+.entry-logo path{animation:assemble .47s .3s var(--ease) both}
+.entry-logo path:nth-child(2){animation-delay:.37s;--start:65px}
+.entry-logo path:last-child{animation-delay:.44s;--start:-32px}
+@keyframes assemble{from{opacity:0;transform:translateX(var(--start,-65px))}to{opacity:1;transform:none}}
+#decode{position:absolute;left:50%;top:calc(50% + clamp(52px,5.5vw,80px));transform:translateX(-50%);font:500 clamp(16px,1.5vw,24px) var(--mono);letter-spacing:.16em;animation:signature .64s .69s both}
+@keyframes signature{0%,100%{opacity:0}20%,78%{opacity:1}}
+#dismiss{position:absolute;right:4vw;bottom:5vh;color:#fff;font-size:.9rem;padding:.75rem 1rem;animation:vanish .17s 1.15s forwards}
+#dismiss:focus-visible{outline-color:#fff}
+@keyframes vanish{to{opacity:0}}
+#again:disabled{display:none}
+#curtain *{pointer-events:none}
+#curtain #dismiss{pointer-events:auto}
+/* Project-specific motion */
+.poster .effect{pointer-events:none;position:absolute;inset:0;opacity:0;transition:opacity .35s;z-index:-1}
+:root[data-fx=on] .poster:is(:focus-visible,.viewing) .effect{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  :root[data-fx=on] .poster:hover .effect{opacity:1}
+}
+.mine .effect{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent 0 8cqw,#1116 8cqw 8.12cqw,transparent 8.2cqw 13cqw,#1113 13cqw 13.12cqw,transparent 13.2cqw),linear-gradient(90deg,transparent calc(var(--mx,50%) - 1px),#1116 var(--mx,50%),transparent calc(var(--mx,50%) + 1px))}
+.mine .effect:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,#fff9 50%,transparent 62%);animation:scan 2.6s ease-in-out infinite}
+@keyframes scan{from{transform:translateX(-75%)}to{transform:translateX(75%)}}
+.tape .effect{inset:auto 10% 10%;height:6%;background:repeating-linear-gradient(90deg,#fffb 0 1px,transparent 1px 2.5%) bottom/100% 40% no-repeat;border-bottom:1px solid #fff6}
+.tape .effect:after{content:"";position:absolute;right:0;top:0;width:2px;height:112%;background:white;box-shadow:0 0 8px white;animation:reverse-trace 2s infinite var(--ease)}
+@keyframes reverse-trace{0%,100%{opacity:0}12%,85%{opacity:1}to{right:100%}}
+.layers .effect{overflow:hidden}
+.layers .effect i{position:absolute;inset:0;background:center/cover url(strata.webp);transition:transform .8s var(--ease)}
+.layers .effect i:first-child{clip-path:polygon(0 0,40% 0,60% 100%,0 100%)}
+.layers .effect i:last-child{clip-path:polygon(40% 0,100% 0,100% 100%,60% 100%)}
+.layers:is(:hover,:focus-visible,.viewing) .effect i:first-child{transform:translate(-5%,4%) scale(1.12)}
+.layers:is(:hover,:focus-visible,.viewing) .effect i:last-child{transform:translate(5%,-4%) scale(1.12)}
+.poster:not(:hover,:focus-visible,.viewing) .effect:after,:root[data-fx=off] .effect:after{animation-play-state:paused}
+.tracking.cover span{--arm:11px}
+.tracking.cover span:before{transform:rotate(45deg) scale(1.56)}
+.tracking.cover span:after{transform:rotate(135deg) scale(1.56)}
+.tracking.cover.down span:before{transform:rotate(45deg) scale(.85)}
+.tracking.cover.down span:after{transform:rotate(135deg) scale(.85)}
+@keyframes logoInk{to{fill:var(--ink)}}
+.opening:not(.running) #curtain *{animation-play-state:paused}

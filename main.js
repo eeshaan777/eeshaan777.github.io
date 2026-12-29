@@ -203,7 +203,7 @@ let historyPoints=[],raf=0,lastTime=0,hovered=null;
 const enabled=()=>root.dataset.fx==='on' && precise.matches;
 function clearCover(){
   if(!hovered)return;
-  ['--dx','--dy','--lx','--ly'].forEach(prop=>hovered.style.removeProperty(prop));
+  ['--dx','--dy','--lx','--ly','--mx','--my'].forEach(prop=>hovered.style.removeProperty(prop));
   hovered=null;
 }
 function hideCursor(){
@@ -229,6 +229,7 @@ function drawPointer(now){
   if(hovered && point.t!==lastTime){
     const r=hovered.getBoundingClientRect();
     const x=(point.x-r.left)/r.width-.5,y=(point.y-r.top)/r.height-.5;
+    hovered.style.setProperty('--mx',(x+.5)*100+'%');hovered.style.setProperty('--my',(y+.5)*100+'%');
     hovered.style.setProperty('--dx',(-4*x)+'%');
     hovered.style.setProperty('--dy',(-4*y)+'%');
     hovered.style.setProperty('--lx',(5*x)+'%');
@@ -242,6 +243,7 @@ document.addEventListener('pointermove',e=>{
   const poster=e.target.closest('.poster');
   if(poster!==hovered){clearCover();hovered=poster}
   tracker.classList.add('show');
+  tracker.classList.toggle('cover',!!poster);
   tracker.classList.toggle('target',!!e.target.closest('a,button'));
   historyPoints.push({x:e.clientX,y:e.clientY,t:performance.now()});
   if(!raf)raf=requestAnimationFrame(drawPointer);
@@ -260,7 +262,7 @@ function motion(on){
   fx.setAttribute('aria-pressed',String(on));
   fx.title=on?'Turn motion off':'Turn motion on';
   fx.lastElementChild.textContent=on?'Motion on':'Motion off';
-  if(!on)hideCursor();
+  byId('again').disabled=!on||reduced.matches; if(!on)hideCursor();
 }
 fx.onclick=()=>{
   motion(root.dataset.fx!=='on');
@@ -285,3 +287,59 @@ if('IntersectionObserver' in window){
   },{threshold:.07});
   all('.project+.project, .info').forEach(el=>reveal.observe(el));
 }
+
+// Decorative layers never intercept clicks on the project buttons.
+const posters=all('.poster');
+for(const card of posters){
+  const layer=document.createElement('span');
+  layer.className='effect';
+  layer.setAttribute('aria-hidden','true');
+  if(card.classList.contains('layers'))layer.append(document.createElement('i'),document.createElement('i'));
+  card.append(layer);
+}
+if('IntersectionObserver' in window){
+  const mobile=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      if(!isIntersecting||precise.matches||!fx.matches('[aria-pressed=true]'))return;
+      target.classList.add('viewing');
+      setTimeout(()=>target.classList.remove('viewing'),2000);
+      mobile.unobserve(target);
+    });
+  },{threshold:.72});
+  posters.forEach(p=>mobile.observe(p));
+}
+
+function opening(replay=false){
+  if(root.dataset.fx==='off'||reduced.matches||!Element.prototype.animate){
+    root.classList.remove('opening');return;
+  }
+  const overlay=byId('curtain'),logo=overlay.querySelector('svg'),word=byId('decode');
+  if(replay)root.classList.add('opening');
+  if(!root.classList.contains('opening'))return;
+  clearTimeout(window.openingTimeout);
+  root.classList.add('running');
+  remember('ee-intro-1','seen');
+  const start=logo.getBoundingClientRect(),end=document.querySelector('.monogram svg').getBoundingClientRect();
+  const x=end.x+end.width/2-start.x-start.width/2,y=end.y+end.height/2-start.y-start.height/2;
+  const flight=logo.animate([{transform:'none'},{transform:'translate('+x+'px,'+y+'px) scale('+end.width/start.width+')'}],
+    {duration:540,delay:1260,easing:'cubic-bezier(.72,0,.16,1)',fill:'forwards'});
+  const letters='Eeshaan',chars='01+/%#';
+  let tick=-11;
+  const decode=setInterval(()=>{
+    if(tick<0){tick++;return}
+    word.textContent=letters.slice(0,tick)+Array.from({length:letters.length-tick},(_,i)=>chars[(i+tick)%chars.length]).join('');
+    if(++tick>letters.length)clearInterval(decode);
+  },55);
+  const controller=new AbortController();
+  const opts={signal:controller.signal,capture:true};
+  function finish(){
+    controller.abort();clearInterval(decode);clearTimeout(stop);
+    root.classList.remove('opening','running');flight.cancel();word.textContent=letters;
+  }
+  const stop=setTimeout(finish,1810);
+  overlay.addEventListener('click',finish,opts);
+  for(const type of ['keydown','wheel','touchmove','resize','pagehide'])window.addEventListener(type,finish,opts);
+  reduced.addEventListener('change',finish,opts);
+}
+byId('again').onclick=()=>{byId('palette').close();opening(true)};
+opening();
