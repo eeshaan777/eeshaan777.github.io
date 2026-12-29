@@ -21,7 +21,7 @@
   <script defer src="main.js?v=6"></script>
   <script>
     try {
-      if (!location.hash && !localStorage.getItem('ee-intro-1') && document.documentElement.dataset.fx!=='off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!location.hash && (performance.getEntriesByType('navigation')[0]?.type ?? 'navigate') === 'navigate' && document.documentElement.dataset.fx!=='off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('opening');
         window.openingTimeout=setTimeout(()=>document.documentElement.classList.remove('opening'),2600);
       }
